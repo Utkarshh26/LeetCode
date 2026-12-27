@@ -9,44 +9,38 @@
  * };
  */
 class Solution {
-    void helper(ListNode* temp, stack<int>& st){
-        while(temp){
+    void helper(ListNode* temp, stack<int>& st) {
+        while (temp) {
             st.push(temp->val);
             temp = temp->next;
         }
     }
+
 public:
     ListNode* addTwoNumbers(ListNode* l1, ListNode* l2) {
         stack<int> s1;
         stack<int> s2;
-        stack<int> s3;
-        helper(l1,s1);
-        helper(l2,s2);
+        helper(l1, s1);
+        helper(l2, s2);
+        int carry = 0;
+        ListNode* head = nullptr;
 
-        int carry =0;
-        while(!s1.empty() || !s2.empty()){
+        while (!s1.empty() || !s2.empty() || carry) {
             int sum = carry;
-            if(!s1.empty()){
-                sum+= s1.top();
+
+            if (!s1.empty()) {
+                sum += s1.top();
                 s1.pop();
             }
-            if(!s2.empty()){
-                sum+= s2.top();
+            if (!s2.empty()) {
+                sum += s2.top();
                 s2.pop();
             }
-            s3.push(sum%10);
-            carry =sum/10;
+            carry = sum / 10;
+            ListNode* node = new ListNode(sum % 10);
+            node->next = head;
+            head = node;
         }
-        if(carry){
-            s3.push(carry);
-        }
-        ListNode* dummy = new ListNode(-1);
-        ListNode* curr =dummy;
-        while(!s3.empty()){
-            curr ->next = new ListNode(s3.top());
-            curr=curr->next;
-            s3.pop();
-        }
-        return dummy ->next;
+        return head;
     }
 };
